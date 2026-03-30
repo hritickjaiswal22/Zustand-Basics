@@ -11,6 +11,7 @@ interface UserStore {
   user: UserData | null;
   isRegistered: boolean;
   register: (data: UserData) => void;
+  updateUser: (data: Partial<UserData>) => void; // ← add this
   logout: () => void;
 }
 
@@ -35,6 +36,10 @@ export const useUserStore = create<UserStore>()(
       user: null,
       isRegistered: false,
       register: (data) => set({ user: data, isRegistered: true }),
+      updateUser: (data) =>
+        set((state) => ({
+          user: state.user ? { ...state.user, ...data } : null,
+        })),
       logout: () => set({ user: null, isRegistered: false }),
     }),
     {
