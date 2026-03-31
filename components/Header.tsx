@@ -18,10 +18,10 @@ import {
 } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 
-import { useUserStore } from "../store/userStore";
+import { useStore } from "../store";
 
 function GlobalHeader() {
-  const { logout, user } = useUserStore((s) => s);
+  const { logout, user, clearUser } = useStore();
   const router = useRouter();
 
   if (!user) return null;
@@ -105,7 +105,11 @@ function GlobalHeader() {
                       stroke={1.5}
                     />
                   }
-                  onClick={() => logout()}
+                  onClick={() => {
+                    logout();
+                    router.push("/register");
+                    clearUser();
+                  }}
                 >
                   Logout
                 </Menu.Item>

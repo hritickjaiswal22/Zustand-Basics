@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useUserStore } from "../../store/userStore";
+import { useStore } from "../../store";
 
 import {
   TextInput,
@@ -18,16 +18,16 @@ import {
 } from "@mantine/core";
 
 export default function RegisterPage() {
-  const isRegistered = useUserStore((s) => s.isRegistered);
+  const { register, setUser, isRegistered } = useStore();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const register = useUserStore((s) => s.register);
   const router = useRouter();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email) return;
-    register({ name, email });
+    register();
+    setUser({ name, email });
     router.push("/"); // redirect to home after registration
   };
 
