@@ -15,10 +15,10 @@ import {
 } from "@mantine/core";
 import { IconCamera, IconDeviceFloppy, IconUser } from "@tabler/icons-react";
 import { useState } from "react";
-import { useUserStore } from "../../store/userStore";
+import { useStore } from "../../store";
 
 export default function ProfileSettings() {
-  const { user, updateUser } = useUserStore((s) => s);
+  const { user, updateUser } = useStore();
   // Initial state (would normally come from your Auth provider)
   const [formData, setFormData] = useState({
     name: user?.name || "",
