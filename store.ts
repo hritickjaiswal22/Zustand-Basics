@@ -1,20 +1,11 @@
-// src/store/userStore.ts
+// src/store/index.ts
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { createUserSlice, UserSlice } from "./slices/userSlice";
+import { createAuthSlice, AuthSlice } from "./slices/authSlice";
 
-interface UserData {
-  name: string;
-  email: string;
-}
+export type StoreState = UserSlice & AuthSlice;
 
-interface UserStore {
-  user: UserData | null;
-  isRegistered: boolean;
-  register: (data: UserData) => void;
-  logout: () => void;
-}
-
-// Cookie-based storage so middleware can read it
 const cookieStorage = {
   getItem: (name: string) => {
     if (typeof document === "undefined") return null;
@@ -22,20 +13,18 @@ const cookieStorage = {
     return match ? decodeURIComponent(match[2]) : null;
   },
   setItem: (name: string, value: string) => {
-    document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=2592000`; // 30 days
+    document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=2592000`;
   },
   removeItem: (name: string) => {
     document.cookie = `${name}=; path=/; max-age=0`;
   },
 };
 
-export const useUserStore = create<UserStore>()(
+export const useStore = create<StoreState>()(
   persist(
-    (set) => ({
-      user: null,
-      isRegistered: false,
-      register: (data) => set({ user: data, isRegistered: true }),
-      logout: () => set({ user: null, isRegistered: false }),
+    (...a) => ({
+      ...createUserSlice(...a),
+      ...createAuthSlice(...a),
     }),
     {
       name: "user-storage",

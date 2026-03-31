@@ -8,6 +8,7 @@ import {
 } from "@mantine/core";
 import { theme } from "../theme";
 import { MSWProvider } from "../mocks/MSWProvider";
+import GlobalHeader from "../components/Header";
 
 export const metadata = {
   title: "Mantine Next.js template",
@@ -27,7 +28,10 @@ export default function RootLayout({ children }: { children: any }) {
       </head>
       <body>
         <MSWProvider>
-          <MantineProvider theme={theme}>{children}</MantineProvider>
+          <MantineProvider theme={theme}>
+            <GlobalHeader />
+            <main>{children}</main>
+          </MantineProvider>
         </MSWProvider>
       </body>
     </html>
